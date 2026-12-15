@@ -6,11 +6,11 @@
 /*   By: aet-tana <aet-tana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:51:47 by aet-tana          #+#    #+#             */
-/*   Updated: 2026/12/06 11:57:13 by aet-tana         ###   ########.fr       */
+/*   Updated: 2026/12/10 22:38:49 by aet-tana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <push_swap.h>
+#include "push_swap.h"
 
 static void	copy_negative(char *s, int len, long number)
 {

@@ -6,7 +6,7 @@
 /*   By: aet-tana <aet-tana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:53:34 by aet-tana          #+#    #+#             */
-/*   Updated: 2026/12/07 20:22:35 by aet-tana         ###   ########.fr       */
+/*   Updated: 2026/12/15 14:45:20 by aet-tana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,20 +25,14 @@ int	bit_calc(int index)
 	return (bit);
 }
 
-void	push_to_a(t_stack **a, t_stack **b, t_ope *ope)
-{
-	while (*b)
-	{
-		pa(a, b, ope);
-	}
-}
-
 void	radix(t_stack **a, t_stack **b, t_ope *ope)
 {
 	int	max;
 	int	i;
 	int	j;
 
+	if (lst_size(*a) == 3 || lst_size(*a) == 5)
+		return (sort_small(a, b, ope));
 	max = lst_size(*a) - 1;
 	i = 0;
 	j = 0;
@@ -47,12 +41,13 @@ void	radix(t_stack **a, t_stack **b, t_ope *ope)
 		j = 0;
 		while (j++ < max + 1)
 		{
-			if ((((*a)->index >> i) & 1) == 1)
+			if (((*a)->index >> i) & 1)
 				ra(a, ope);
 			else
 				pb(a, b, ope);
 		}
-		push_to_a(a, b, ope);
+		while (*b)
+			pa(a, b, ope);
 		i++;
 	}
 }

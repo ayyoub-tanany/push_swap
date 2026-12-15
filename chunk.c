@@ -6,7 +6,7 @@
 /*   By: aet-tana <aet-tana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 15:03:06 by aet-tana          #+#    #+#             */
-/*   Updated: 2026/12/08 10:55:54 by aet-tana         ###   ########.fr       */
+/*   Updated: 2026/12/15 13:48:45 by aet-tana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,21 +78,26 @@ void	push_a(t_stack **a, t_stack **b, t_ope *ope)
 void	chunk_sort(t_stack **a, t_stack **b, t_ope *ope, t_parse *parse)
 {
 	int		size;
-	int		pushed;
+	int		i;
+	int		s;
+	int		count;
 
-	pushed = 0;
+	if (lst_size(*a) == 3 || lst_size(*a) == 5)
+		return (sort_small(a, b, ope));
+	i = 0;
 	size = chunk_size(parse->size);
-	while (*a)
+	s = size;
+	while (i++ < s)
 	{
-		if ((*a)->index < size + pushed)
+		count = lst_size(*a);
+		while (count--)
 		{
-			pb(a, b, ope);
-			pushed++;
-			if (*a && (*a)->index < size + pushed)
-				rb(b, ope);
+			if ((*a)->index < size)
+				pb(a, b, ope);
+			else
+				ra(a, ope);
 		}
-		else
-			ra(a, ope);
+		size = size + s;
 	}
 	push_a(a, b, ope);
 }

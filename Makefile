@@ -25,7 +25,8 @@ SRC = main.c \
 	chunk.c \
 	radix.c \
 	selection.c \
-	sort.c
+	sort.c \
+	sort_small.c
 
 BONUS_SRC = checker_bonus.c \
 	fill_stack_bonus.c \

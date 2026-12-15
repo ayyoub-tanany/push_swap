@@ -6,7 +6,7 @@
 /*   By: aet-tana <aet-tana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:10:04 by aet-tana          #+#    #+#             */
-/*   Updated: 2026/12/07 20:03:14 by aet-tana         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:33:57 by aet-tana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ int	return_result(t_sstack **a, t_sstack **b, t_sparse *parse, int result)
 		free_all(a, b);
 		return (2);
 	}
-	return (free_all(a, b));
+	return (0);
 }
 
 int	read_ope(t_sstack **a, t_sstack **b, t_sparse *parse)

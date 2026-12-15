@@ -6,7 +6,7 @@
 /*   By: aet-tana <aet-tana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:30:57 by aet-tana          #+#    #+#             */
-/*   Updated: 2026/12/05 17:31:15 by aet-tana         ###   ########.fr       */
+/*   Updated: 2026/12/15 15:40:54 by aet-tana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,27 +15,27 @@
 void	disorder(t_stack *a, t_parse *parse)
 {
 	int		mistake;
-	int		total_pairs;
+	int		step;
 	t_stack	*tmp;
-	t_stack	*tmp1;
 
-	mistake = 0;
-	total_pairs = 0;
-	tmp = a;
-	while (tmp)
+	if (a->next == NULL)
 	{
-		tmp1 = tmp->next;
-		while (tmp1)
-		{
-			total_pairs++;
-			if (tmp->n > tmp1->n)
-				mistake++;
-			tmp1 = tmp1 -> next;
-		}
-		tmp = tmp -> next;
+		parse->disorder = 0;
+		return ;
 	}
-	if (total_pairs == 0)
-		parse -> disorder = 0;
-	else
-		parse -> disorder = (float) mistake / total_pairs;
+	step = 0;
+	mistake = 0;
+	while (a)
+	{
+		tmp = a->next;
+		while (tmp)
+		{
+			if (a->n > tmp->n)
+				mistake++;
+			step++;
+			tmp = tmp->next;
+		}
+		a = a->next;
+	}
+	parse->disorder = (float) mistake / step;
 }

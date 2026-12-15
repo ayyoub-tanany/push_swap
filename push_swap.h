@@ -101,4 +101,5 @@ int		ft_putnbr(int n);
 char	*ft_strjoin(char const *s1, char const *s2);
 char	*ft_strdup(const char *s);
 char	*ft_substr(char const *s, unsigned int start, size_t len);
+void	sort_small(t_stack **a, t_stack **b, t_ope *ope);
 #endif

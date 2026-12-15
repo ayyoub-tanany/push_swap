@@ -6,72 +6,70 @@
 /*   By: aet-tana <aet-tana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:51:34 by aet-tana          #+#    #+#             */
-/*   Updated: 2026/12/07 20:22:29 by aet-tana         ###   ########.fr       */
+/*   Updated: 2026/12/15 15:47:01 by aet-tana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	position(t_stack *a, t_stack *node)
+int	find_min_pos(t_stack *a)
 {
-	int	i;
+	int	position;
+	int	count;
+	int	min;
 
-	i = 0;
+	min = a->n;
+	position = 0;
+	count = 0;
 	while (a)
 	{
-		if (a == node)
-			return (i);
-		i++;
+		if (a->n < min)
+		{
+			min = a->n;
+			position = count;
+		}
+		count++;
 		a = a->next;
 	}
-	return (-1);
+	return (position);
 }
 
-void	operation(t_stack **a, t_stack **b, int position, t_ope *ope)
+void	move_to_top(t_stack **a, int position, t_ope *ope)
 {
-	int	road;
-	int	i;
+	int	count;
 
-	i = 0;
-	road = lst_size(*a) - position;
-	if (position <= road)
+	count = lst_size(*a);
+	if (count / 2 < position)
 	{
-		while (i < position)
+		while (count - position > 0)
 		{
-			ra(a, ope);
-			i++;
+			rra(a, ope);
+			count--;
 		}
 	}
 	else
 	{
-		while (i < road)
+		count = 0;
+		while (count < position)
 		{
-			rra(a, ope);
-			i++;
+			ra(a, ope);
+			count++;
 		}
 	}
-	pb(a, b, ope);
 }
 
 void	selection(t_stack **a, t_stack **b, t_ope *ope)
 {
-	t_stack	*tmp1;
-	t_stack	*save_min;
+	int	position;
 
+	if (lst_size(*a) == 3 || lst_size(*a) == 5)
+		return (sort_small(a, b, ope));
 	while (*a)
 	{
-		tmp1 = *a;
-		save_min = *a;
-		while (tmp1)
-		{
-			if (save_min->index > tmp1->index)
-				save_min = tmp1;
-			tmp1 = tmp1->next;
-		}
-		operation(a, b, position(*a, save_min), ope);
+		position = find_min_pos(*a);
+		move_to_top(a, position, ope);
+		pb(a, b, ope);
 	}
 	while (*b)
-	{
 		pa(a, b, ope);
-	}
 }

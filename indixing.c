@@ -6,7 +6,7 @@
 /*   By: aet-tana <aet-tana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:29:39 by aet-tana          #+#    #+#             */
-/*   Updated: 2026/12/05 17:29:40 by aet-tana         ###   ########.fr       */
+/*   Updated: 2026/12/15 15:41:09 by aet-tana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,19 +15,21 @@
 void	indixing(t_stack *a)
 {
 	t_stack	*tmp;
-	t_stack	*tmp1;
+	t_stack	*tmp_1;
+	int		count;
 
-	tmp = a;
-	while (tmp)
+	tmp_1 = a;
+	while (tmp_1)
 	{
-		tmp->index = 0;
-		tmp1 = a;
-		while (tmp1)
+		tmp = a;
+		count = 0;
+		while (tmp)
 		{
-			if (tmp->n > tmp1->n)
-				tmp->index++;
-			tmp1 = tmp1 -> next;
+			if (tmp_1->n > tmp->n)
+				count++;
+			tmp = tmp->next;
 		}
-		tmp = tmp -> next;
+		tmp_1->index = count;
+		tmp_1 = tmp_1->next;
 	}
 }
