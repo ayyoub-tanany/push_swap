@@ -6,7 +6,7 @@
 /*   By: aet-tana <aet-tana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:05:50 by aet-tana          #+#    #+#             */
-/*   Updated: 2026/12/05 18:35:46 by aet-tana         ###   ########.fr       */
+/*   Updated: 2026/12/18 19:00:15 by aet-tana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,9 +37,9 @@ int	check_split(char **split, int *arr, t_sparse *parse)
 	int	n;
 	int	i;
 
-	i = 0;
 	while (*split)
 	{
+		i = 0;
 		if (ft_atoi(*split, &n) == 0)
 			return (0);
 		while (i < parse->size)
@@ -66,14 +66,9 @@ int	parsing(char **av, int ac, int **arr, t_sparse *parse)
 	while (i < ac)
 	{
 		split = ft_split(av[i], ' ');
-		if (!split || !split[0])
+		if (!split || !split[0] || !check_split(split, *arr, parse))
 		{
 			free(*arr);
-			return (free_split(split));
-		}
-		if (!check_split(split, *arr, parse))
-		{
-			free (*arr);
 			return (free_split(split));
 		}
 		i++;

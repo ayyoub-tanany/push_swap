@@ -6,7 +6,7 @@
 /*   By: aet-tana <aet-tana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:17:10 by aet-tana          #+#    #+#             */
-/*   Updated: 2026/12/05 14:20:00 by aet-tana         ###   ########.fr       */
+/*   Updated: 2026/12/19 13:39:13 by aet-tana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,8 +43,6 @@ int	ft_atoi(const char *str, int *n)
 
 	result = 0;
 	sign = 1;
-	while (*str == ' ' || (*str >= 9 && *str <= 13))
-		str++;
 	if (*str == '-' || *str == '+')
 	{
 		if (*str == '-')

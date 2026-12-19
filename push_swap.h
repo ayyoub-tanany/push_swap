@@ -6,7 +6,7 @@
 /*   By: aet-tana <aet-tana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:03:22 by aet-tana          #+#    #+#             */
-/*   Updated: 2026/12/08 10:52:37 by aet-tana         ###   ########.fr       */
+/*   Updated: 2026/12/18 18:48:15 by aet-tana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ void	pa(t_stack **a, t_stack **b, t_ope *ope);
 void	pb(t_stack **a, t_stack **b, t_ope *ope);
 
 void	ra(t_stack **a, t_ope *ope);
-void	rb(t_stack **b, t_ope *ope);\
+void	rb(t_stack **b, t_ope *ope);
 void	rr(t_stack **a, t_stack **b, t_ope *ope);
 
 void	rra(t_stack **a, t_ope *ope);

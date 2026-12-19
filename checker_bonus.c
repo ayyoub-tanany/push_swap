@@ -6,17 +6,39 @@
 /*   By: aet-tana <aet-tana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:10:04 by aet-tana          #+#    #+#             */
-/*   Updated: 2026/12/11 15:33:57 by aet-tana         ###   ########.fr       */
+/*   Updated: 2026/12/18 19:04:13 by aet-tana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker_bonus.h"
 
-int	free_ope(t_sstack **a, t_sstack **b, char *ope)
+int	do_ope(char *buffer, t_sstack **a, t_sstack **b)
 {
-	free(ope);
-	free_all(a, b);
-	return (0);
+	if (!ft_strcmp(buffer, "sa\n"))
+		sa(a);
+	else if (!ft_strcmp(buffer, "sb\n"))
+		sb(b);
+	else if (!ft_strcmp(buffer, "ss\n"))
+		ss(a, b);
+	else if (!ft_strcmp(buffer, "pa\n"))
+		pa(a, b);
+	else if (!ft_strcmp(buffer, "pb\n"))
+		pb(a, b);
+	else if (!ft_strcmp(buffer, "ra\n"))
+		ra(a);
+	else if (!ft_strcmp(buffer, "rb\n"))
+		rb(b);
+	else if (!ft_strcmp(buffer, "rr\n"))
+		rr(a, b);
+	else if (!ft_strcmp(buffer, "rra\n"))
+		rra(a);
+	else if (!ft_strcmp(buffer, "rrb\n"))
+		rrb(b);
+	else if (!ft_strcmp(buffer, "rrr\n"))
+		rrr(a, b);
+	else
+		return (0);
+	return (1);
 }
 
 int	do_operation(t_sstack **a, t_sstack **b, char *buffer)
@@ -80,10 +102,7 @@ int	read_ope(t_sstack **a, t_sstack **b, t_sparse *parse)
 			break ;
 		tmp = ft_strjoin(buffer, ligne);
 		if (!tmp)
-		{
-			free(buffer);
-			return (free_all(a, b));
-		}
+			return (free_buffer(a, b, buffer));
 		free(buffer);
 		free(ligne);
 		buffer = tmp;
@@ -105,7 +124,10 @@ int	main(int ac, char **av)
 	a = NULL;
 	b = NULL;
 	if (!parsing(av, ac, &arr, &parse) || !fill_stack(&a, arr, &parse))
-		return (write(2, "Error\n", 6));
+	{
+		write(2, "Error\n", 6);
+		return (-1);
+	}
 	result = read_ope(&a, &b, &parse);
 	if (result == 1)
 		write(1, "OK\n", 3);

@@ -55,8 +55,11 @@ bonus: $(BONUS_NAME)
 $(BONUS_NAME): $(BONUS_OBJ)
 	$(CC) $(CFLAGS) $(BONUS_OBJ) -o $(BONUS_NAME)
 
-%.o: %.c
-	$(CC) $(CFLAGS) -I. -c $< -o $@
+%.o: %.c push_swap.h 
+	$(CC) $(CFLAGS) -c $< -o $@
+
+%bonus.o: %bonus.c checker_bonus.h
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
 	$(RM) $(OBJ) $(BONUS_OBJ)
@@ -64,7 +67,6 @@ clean:
 fclean: clean
 	$(RM) $(NAME) $(BONUS_NAME)
 
-re: fclean
-	$(MAKE) all
+re: fclean all
 
 .PHONY: all bonus clean fclean re
